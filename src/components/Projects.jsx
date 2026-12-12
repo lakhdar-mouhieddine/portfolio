@@ -9,7 +9,19 @@ import SectionHeader from './SectionHeader'
 const shot = (file) => `${import.meta.env.BASE_URL}screenshots/${file}`
 
 // Main / featured project
-const featured = null
+const featured = {
+  icon: <Smartphone size={24} />,
+  name: "Wasla — Phone Trade & Inventory Platform",
+  desc: "Full-stack web application built to manage cross-border phone buying & reselling (France → Algeria): inventory tracking, trips, multi-currency sales (EUR / DA), shop debts, and net profit analytics.",
+  tech: "React 19 · TypeScript · Fastify · PostgreSQL · Drizzle · Docker",
+  highlights: [
+    "Stock & sourcing tracker (Vinted, Leboncoin, consignment, investors, WebP photo compression)",
+    "Trips France → Algeria with automatic ticket & expense cost-sharing per phone",
+    "Multi-role accounts (Admin, Partner, Buyer, Middleman), shop debts, PDF receipts & Excel export"
+  ],
+  link: "https://github.com/lakhdar-mouhieddine/gestion-telephones",
+  images: ["wasla-dashboard.png", "wasla-stock.png", "wasla-trips.png"]
+}
 
 const projects = [
   {
