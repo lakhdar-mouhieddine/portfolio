@@ -18,7 +18,7 @@ export default function CTA() {
       </div>
       <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Let's build something awesome.</h2>
       <p className="text-sky-100/90 text-lg mb-10 max-w-lg mx-auto">
-        I am currently looking for an Alternance in Network Infrastructure / Systems. If your team is looking for a dedicated engineer, let's talk.
+        I am an M1 ATAL student at Nantes Université, open to internships and opportunities in NLP, Machine Learning and software engineering. Let's talk.
       </p>
       
       <div className="flex flex-col sm:flex-row justify-center gap-4">

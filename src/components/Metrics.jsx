@@ -14,9 +14,9 @@ export default function Metrics() {
       <SectionHeader title="By the numbers" icon={<BarChart size={28} />} />
       <div className="flex flex-wrap gap-4">
         {[
-          { v: "8", l: "Projects on GitHub" },
+          { v: "12", l: "Projects on GitHub" },
           { v: "3", l: "Professional experiences" },
-          { v: "2", l: "Universities (ESI + UGA)" },
+          { v: "3", l: "Universities (ESI · UGA · Nantes)" },
           { v: "4", l: "Languages spoken (Arabic, French, English, Italian)" }
         ].map((m, i) => (
           <div key={i} className="flex-1 min-w-[200px] bg-white/60 backdrop-blur-xl border border-white/50 shadow-sm py-6 px-6 rounded-2xl flex flex-col justify-center hover:bg-white/80 transition-colors">

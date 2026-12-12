@@ -4,9 +4,9 @@ import SectionHeader from './SectionHeader'
 
 const skills = [
   {
-    badge: "Core Strength",
-    title: "Systems Programming",
-    desc: "C, C++, POSIX — building close to the metal. ELF linkers, UNIX shells, FTP servers."
+    badge: "Core Focus",
+    title: "NLP & Machine Learning",
+    desc: "M1 ATAL @ Nantes Université. Text summarization (TF-IDF, cosine similarity, genetic algorithms), language processing pipelines, Python & Julia."
   },
   {
     badge: "Web",
@@ -29,9 +29,9 @@ const skills = [
     desc: "Docker (deployed projects), CI/CD basics. IBM Full Stack Developer Cert (Dec 2023)."
   },
   {
-    badge: "Research",
-    title: "AI & Algorithms",
-    desc: "A* search, BFS optimization, NLP chatbots. Interested in ML and low-resource NLP."
+    badge: "Systems",
+    title: "Systems Programming & Algorithms",
+    desc: "C, POSIX, ELF linkers, UNIX shells. A* search, GRASP metaheuristics, Minimax with Alpha-Beta pruning."
   }
 ]
 

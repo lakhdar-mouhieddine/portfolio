@@ -21,19 +21,23 @@ export default function About() {
             systems, and mathematics.
           </p>
           <p>
-            Now at Université Grenoble Alpes, I build projects that span from 
-            resilient FTP Servers and UNIX Shells to distributed network 
-            architectures. I like working close to the machine — diving deep 
-            into TCP/IP protocols, sockets, and the infrastructure underneath 
-            the abstractions.
+            After a Bachelor's (L3) in Computer Science at Université Grenoble Alpes —
+            where I built FTP servers, UNIX shells and ELF linkers close to the
+            machine — I am now a first-year Master's student in ATAL
+            (Apprentissage et Traitement Automatique de la Langue) at Nantes Université.
+          </p>
+          <p>
+            My focus today is Natural Language Processing and Machine Learning:
+            automatic summarization, metaheuristics and optimization, and building
+            reliable, scalable applications that put language technology to work.
           </p>
         </div>
         
         <div className="md:col-span-4 grid grid-cols-2 gap-4">
           {[
-            { label: "Projects", val: "8" },
+            { label: "Projects", val: "12" },
             { label: "Internships", val: "3" },
-            { label: "Universities", val: "2" },
+            { label: "Universities", val: "3" },
             { label: "Languages", val: "4" }
           ].map((stat, i) => (
             <div key={i} className="bg-white/60 backdrop-blur-xl border border-white/50 shadow-sm rounded-2xl p-4 flex flex-col justify-center items-center text-center hover:bg-white/80 transition-colors">

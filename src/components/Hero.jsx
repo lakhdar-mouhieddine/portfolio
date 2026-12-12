@@ -9,7 +9,7 @@ export default function Hero() {
       className="pt-24 pb-12 flex flex-col items-center text-center relative z-10"
     >
       <div className="mb-6 terminal-text text-sm sm:text-base text-textMuted bg-white/60 backdrop-blur-md px-4 py-2 rounded-lg border border-white/50 shadow-sm">
-        <span className="text-accentTeal">lakhdar@uga</span>:<span className="text-accentNavy">~$</span> whoami
+        <span className="text-accentTeal">lakhdar@nantes</span>:<span className="text-accentNavy">~$</span> whoami
       </div>
       
       <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-textMain tracking-tight mb-6">
@@ -17,11 +17,11 @@ export default function Hero() {
       </h1>
       
       <p className="text-lg sm:text-xl text-textMuted max-w-2xl mb-8 leading-relaxed">
-        Computer Science Student at Université Grenoble Alpes · ESI Algiers Alumni · Specializing in Network Infrastructure, Systems Architecture, and Low-Level Programming.
+        M1 ATAL student (Apprentissage et Traitement Automatique de la Langue) at Nantes Université · UGA &amp; ESI Algiers Alumni · Bridging NLP, Machine Learning and solid systems engineering.
       </p>
 
       <div className="flex flex-wrap justify-center gap-2 mb-10">
-        {['C', 'Python', 'Java', 'React', 'FastAPI', 'Linux', 'TCP/IP', 'Docker'].map((tech) => (
+        {['Python', 'NLP', 'Machine Learning', 'Julia', 'C', 'Java', 'React', 'Docker'].map((tech) => (
           <span key={tech} className="px-3 py-1 bg-bgCard/60 backdrop-blur-md border border-borderSubtle/50 shadow-sm rounded-full text-sm text-textMuted font-medium hover:text-accentNavy transition-colors cursor-default">
             {tech}
           </span>
