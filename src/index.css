@@ -22,6 +22,32 @@
     --color-textMain: 248 250 252;
     --color-textMuted: 148 163 184;
   }
+
+  /* Lily: night-black with magenta / orchid accents (html has both .dark and .theme-lily) */
+  .theme-lily {
+    --color-bgLight: 10 6 13;
+    --color-bgCard: 26 14 30;
+    --color-borderSubtle: 74 36 70;
+    --color-accentNavy: 236 72 153;
+    --color-accentTeal: 192 132 252;
+    --color-textMain: 253 242 248;
+    --color-textMuted: 206 182 200;
+  }
+}
+
+.lily-scrim {
+  background: radial-gradient(
+    ellipse 48% 75% at 50% 50%,
+    rgb(var(--color-bgLight) / 0.82) 0%,
+    rgb(var(--color-bgLight) / 0.55) 55%,
+    rgb(var(--color-bgLight) / 0) 100%
+  );
+}
+
+@media (max-width: 719px) {
+  .lily-scrim {
+    background: rgb(var(--color-bgLight) / 0.5);
+  }
 }
 
 body {

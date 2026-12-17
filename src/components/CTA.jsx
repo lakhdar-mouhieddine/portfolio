@@ -9,7 +9,7 @@ export default function CTA() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.7 }}
-      className="scroll-mt-24 bg-[#0369A1] dark:bg-slate-900 rounded-3xl p-10 sm:p-16 text-center shadow-lg transition-colors border border-transparent dark:border-slate-800"
+      className="scroll-mt-24 bg-[#0369A1] dark:bg-slate-900 rounded-3xl p-10 sm:p-16 text-center shadow-lg transition-colors border border-transparent dark:border-slate-800 lily:bg-gradient-to-br lily:from-[#4a0d33] lily:via-[#2a0a24] lily:to-[#160a1f] lily:border-borderSubtle"
     >
       <div className="flex justify-center mb-6">
         <div className="bg-white/20 p-4 rounded-2xl backdrop-blur-sm shadow-inner">
@@ -17,7 +17,7 @@ export default function CTA() {
         </div>
       </div>
       <h2 className="text-3xl sm:text-4xl font-bold text-white mb-4">Let's build something awesome.</h2>
-      <p className="text-sky-100/90 text-lg mb-10 max-w-lg mx-auto">
+      <p className="text-sky-100/90 lily:text-pink-100/90 text-lg mb-10 max-w-lg mx-auto">
         I am an M1 ATAL student at Nantes Université, open to internships and opportunities in NLP, Machine Learning and software engineering. Let's talk.
       </p>
       

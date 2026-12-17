@@ -40,7 +40,7 @@ export default function About() {
             { label: "Universities", val: "3" },
             { label: "Languages", val: "4" }
           ].map((stat, i) => (
-            <div key={i} className="bg-white/60 backdrop-blur-xl border border-white/50 shadow-sm rounded-2xl p-4 flex flex-col justify-center items-center text-center hover:bg-white/80 transition-colors">
+            <div key={i} className="bg-bgCard/60 backdrop-blur-xl border border-white/50 dark:border-borderSubtle/50 shadow-sm rounded-2xl p-4 flex flex-col justify-center items-center text-center hover:bg-bgCard/80 transition-colors">
               <span className="text-3xl font-bold text-accentNavy mb-1">{stat.val}</span>
               <span className="text-sm text-textMuted font-medium">{stat.label}</span>
             </div>

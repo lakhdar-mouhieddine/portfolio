@@ -8,7 +8,7 @@ export default function Hero() {
       transition={{ duration: 0.8, ease: "easeOut" }}
       className="pt-24 pb-12 flex flex-col items-center text-center relative z-10"
     >
-      <div className="mb-6 terminal-text text-sm sm:text-base text-textMuted bg-white/60 backdrop-blur-md px-4 py-2 rounded-lg border border-white/50 shadow-sm">
+      <div className="mb-6 terminal-text text-sm sm:text-base text-textMuted bg-bgCard/60 backdrop-blur-md px-4 py-2 rounded-lg border border-white/50 dark:border-borderSubtle/50 shadow-sm">
         <span className="text-accentTeal">lakhdar@nantes</span>:<span className="text-accentNavy">~$</span> whoami
       </div>
       
@@ -32,7 +32,7 @@ export default function Hero() {
         <a href="#projects" className="px-6 py-3 bg-gradient-to-r from-accentNavy to-accentTeal text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
           View Projects
         </a>
-        <a href="https://github.com/lakhdar-mouhieddine" target="_blank" rel="noreferrer" className="px-6 py-3 bg-white/60 backdrop-blur-md border-2 border-borderSubtle text-textMain font-medium rounded-lg hover:border-accentTeal hover:text-accentNavy transition-colors">
+        <a href="https://github.com/lakhdar-mouhieddine" target="_blank" rel="noreferrer" className="px-6 py-3 bg-bgCard/60 backdrop-blur-md border-2 border-borderSubtle text-textMain font-medium rounded-lg hover:border-accentTeal hover:text-accentNavy transition-colors">
           GitHub
         </a>
       </div>
