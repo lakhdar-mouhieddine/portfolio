@@ -1,0 +1,166 @@
+\documentclass[10pt,a4paper]{article}
+
+%---------------- PACKAGES ----------------
+\usepackage[left=0.52in,top=0.4in,right=0.52in,bottom=0.4in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{xcolor}
+\usepackage[explicit]{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={CV -- Lakhdar Mouhieddine Bouguerra},pdfauthor={Lakhdar Mouhieddine Bouguerra}}
+\usepackage{parskip}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+%---------------- COULEURS & STYLES ----------------
+\definecolor{titlecolor}{HTML}{2F4858}
+\definecolor{accentcolor}{HTML}{5B7C7D}
+\definecolor{textcolor}{HTML}{222222}
+
+\color{textcolor}
+\linespread{0.95}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\multicolsep}{0.2em}
+
+\titleformat{\section}{\normalsize\bfseries\color{titlecolor}}{}{0em}{\MakeUppercase{#1}}[\vspace{-0.3em}\color{accentcolor}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{0.6em}{0.25em}
+
+\setlist[itemize]{label=\textbullet,leftmargin=1em,itemsep=0.01em,topsep=0em,parsep=0pt,partopsep=0pt}
+
+\newcommand{\entry}[3]{%
+    \textbf{#1}\hfill{\color{accentcolor}\textit{#3}}\\
+    {\textit{#2}}\par
+}
+\newcommand{\groupgap}{\vspace{0.25em}}
+\newcommand{\comptitle}[1]{\textbf{#1}\\[-0.3em]{\color{accentcolor}\rule{0.55\linewidth}{0.3pt}}\\}
+\newcommand{\ghlink}[1]{\normalfont\footnotesize\textcolor{accentcolor}{\href{https://github.com/lakhdar-mouhieddine/#1}{[GitHub]}}}
+
+% Photo ronde (cv_photo.png). Sans le fichier, l'en-tête prend toute la largeur.
+\newcommand{\roundphoto}[1]{%
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.4cm);
+    \node at (0,0) {\includegraphics[height=2.8cm]{#1}};
+  \end{tikzpicture}%
+}
+\IfFileExists{cv_photo.png}{\def\headerwidth{0.78\textwidth}}{\def\headerwidth{\textwidth}}
+
+\pagestyle{empty}
+
+\begin{document}
+\small
+
+%---------------- EN-TÊTE ----------------
+\begin{minipage}[c]{\headerwidth}
+  \centering
+  {\Large\bfseries\textcolor{titlecolor}{Lakhdar Mouhieddine BOUGUERRA}}\\[0.25em]
+  {\textbf{Étudiant en Master Informatique ATAL -- NLP \& Machine Learning}}\\[0.25em]
+  Nantes, France \quad | \quad \href{mailto:mouhieddine.lakhdar@gmail.com}{mouhieddine.lakhdar@gmail.com}\\[0.1em]
+  % Pour les candidatures privées, ajoutez votre téléphone ici
+  \href{https://www.linkedin.com/in/lakhdar-mouhieddine-bouguerra-71b181262}{\textcolor{accentcolor}{LinkedIn}} \quad | \quad
+  \href{https://github.com/lakhdar-mouhieddine}{\textcolor{accentcolor}{github.com/lakhdar-mouhieddine}} \quad | \quad
+  \href{https://lakhdar-mouhieddine.github.io/portfolio/}{\textcolor{accentcolor}{Portfolio}}
+\end{minipage}
+\IfFileExists{cv_photo.png}{%
+\hfill
+\begin{minipage}[c]{0.18\textwidth}
+  \raggedleft
+  \roundphoto{cv_photo.png}
+\end{minipage}}{}
+
+\vspace{0.3em}
+{\color{accentcolor}\rule{\linewidth}{0.6pt}}
+
+%---------------- PROFIL ----------------
+\section*{Profil}
+Étudiant en \textbf{Master 1 ATAL} (NLP et Machine Learning) à Nantes Université, avec des bases solides en algorithmique et en programmation système. Objectif~: construire des outils NLP pour les \textbf{dialectes arabes peu dotés}, en particulier la darija, dans un contexte médical. Ouvert aux stages en NLP, Machine Learning et développement logiciel.
+
+%---------------- COMPÉTENCES ----------------
+\section*{Compétences}
+\begin{multicols}{2}
+\comptitle{NLP \& Optimisation}
+TF-IDF, similarité cosinus, résumé extractif,\\
+algorithmes génétiques, GRASP (Julia)
+
+\columnbreak
+
+\comptitle{Data \& Python}
+Python (pandas, numpy, matplotlib),\\
+SQL, PostgreSQL, MySQL, SQLite
+\end{multicols}
+\vspace{0.4em}
+\begin{multicols}{2}
+\comptitle{Développement \& Outils}
+Java, TypeScript, React, FastAPI,\\
+Docker, Git
+
+\columnbreak
+
+\comptitle{Systèmes}
+C, Linux, POSIX, sockets TCP,\\
+processus et signaux
+\end{multicols}
+
+%---------------- FORMATION ----------------
+\section*{Formation}
+\entry{Nantes Université}{Master Informatique, parcours ATAL -- NLP \& Machine Learning}{2026 -- en cours}
+\groupgap
+\entry{Université Grenoble Alpes}{Licence Informatique}{2024 -- 2026}
+\groupgap
+\entry{ESI Alger, Algérie}{Classes préparatoires en informatique -- 1\textsuperscript{re} année~: \textbf{14,45/20}, rang \textbf{41/302}}{2022 -- 2024}
+\groupgap
+\entry{Lycée de Bordj Bou Arréridj, Algérie}{Baccalauréat Mathématiques -- \textbf{17,95/20}, 1\textsuperscript{er} de wilaya}{2022}
+
+%---------------- EXPÉRIENCES ----------------
+\section*{Expériences}
+\entry{LS2N, équipe ComBi -- Nantes}{Projet d'initiation à la recherche}{Déc. 2026 -- en cours}
+\begin{itemize}
+  \item Démarrage du projet~: utilisation d'un \textbf{LLM} pour analyser des milliers d'articles sur les interactions entre espèces, en vue d'un \textit{data paper}.
+\end{itemize}
+\groupgap
+\entry{Survision Data -- à distance}{Collaboration en Data Science -- Python}{Fév. -- Août 2026}
+\begin{itemize}
+  \item Préparation, analyse et visualisation de jeux de données en Python pour la business intelligence.
+\end{itemize}
+\groupgap
+\entry{Condor Electronics, Algérie}{Stage développement logiciel -- Java}{Août -- Sept. 2023}
+\begin{itemize}
+  \item Développement de programmes Java en environnement professionnel, application des principes POO.
+\end{itemize}
+
+%---------------- PROJETS ----------------
+\section*{Projets}
+\entry{Résumé automatique par algorithme génétique \ghlink{text-summarization-ga-julia}}{Julia, NLP -- Nantes Université}{2026}
+\begin{itemize}
+  \item Résumé extractif~: score des phrases par \textbf{TF-IDF} et similarité cosinus, sélection par algorithme génétique.
+\end{itemize}
+\groupgap
+\entry{Set Packing Problem \ghlink{spp-grasp-julia}}{Julia, métaheuristiques -- Nantes Université}{2026}
+\begin{itemize}
+  \item Construction gloutonne, recherche locale k-p, \textbf{GRASP} et Reactive GRASP, évalués sur des instances standards.
+\end{itemize}
+\groupgap
+\entry{Wasla -- Gestion de stock et de ventes \ghlink{gestion-telephones}}{React, TypeScript, Fastify, PostgreSQL, Docker -- Projet personnel}{2026}
+\begin{itemize}
+  \item Application \textbf{full-stack} pour une activité de revente~: stock, ventes multidevises, bénéfices, comptes par rôle.
+\end{itemize}
+\groupgap
+\entry{Lacuna -- Jeu multijoueur en ligne \ghlink{Lacuna}}{Java, WebSocket -- Équipe de 6, UGA}{2026}
+\begin{itemize}
+  \item Ma contribution~: \textbf{module réseau} (WebSocket/HTTP, JSON, salons en ligne) et interface Swing, architecture MVC.
+\end{itemize}
+
+%---------------- ENGAGEMENTS ----------------
+\section*{Engagements}
+\textbf{GDG Alger} -- Lead External Relations (2023--2024)~: GDG Hack, Google I/O Extended, partenariats.\\
+\textbf{School of AI Alger} -- Responsable marketing (2023--2024)~: co-organisation du hackathon HAICK et de l'AI Camp.
+
+%---------------- LANGUES & CERTIFICATION ----------------
+\section*{Langues \& Certification}
+\textbf{Arabe}~: langue maternelle \quad \textbf{Français}~: courant (C1) \quad \textbf{Anglais}~: B2--C1\\
+\textbf{Certification}~: IBM Full Stack Software Developer Professional Certificate -- Coursera, déc. 2023
+
+\end{document}

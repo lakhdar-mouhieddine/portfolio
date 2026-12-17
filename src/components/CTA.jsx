@@ -1,5 +1,9 @@
 import { motion } from 'framer-motion'
-import { Send } from 'lucide-react'
+import { Send, FileDown, Github, Linkedin } from 'lucide-react'
+import { CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../links'
+
+const ghost =
+  'inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent border-2 border-white/20 text-white font-medium rounded-lg hover:bg-white/10 transition-colors'
 
 export default function CTA() {
   return (
@@ -21,12 +25,18 @@ export default function CTA() {
         I am an M1 ATAL student at Nantes Université, open to internships and opportunities in NLP, Machine Learning and software engineering. Let's talk.
       </p>
       
-      <div className="flex flex-col sm:flex-row justify-center gap-4">
-        <a href="mailto:mouhieddine.lakhdar@gmail.com" className="px-6 py-3 bg-white text-accentNavy font-bold rounded-lg hover:bg-gray-100 transition-colors shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4">
+        <a href={`mailto:${EMAIL}`} className="px-6 py-3 bg-white text-accentNavy font-bold rounded-lg hover:bg-gray-100 transition-colors shadow-sm">
           Send an email
         </a>
-        <a href="https://github.com/lakhdar-mouhieddine" target="_blank" rel="noreferrer" className="px-6 py-3 bg-transparent border-2 border-white/20 text-white font-medium rounded-lg hover:bg-white/10 transition-colors">
-          View GitHub
+        <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className={ghost}>
+          <Linkedin size={18} /> LinkedIn
+        </a>
+        <a href={CV_URL} target="_blank" rel="noreferrer" title="CV (PDF, in French)" className={ghost}>
+          <FileDown size={18} /> Download CV
+        </a>
+        <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={ghost}>
+          <Github size={18} /> View GitHub
         </a>
       </div>
     </motion.section>
