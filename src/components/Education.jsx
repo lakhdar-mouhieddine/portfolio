@@ -38,7 +38,7 @@ export default function Education() {
       className="scroll-mt-24"
     >
       <SectionHeader title="Education" icon={<GraduationCap size={28} />} />
-      <div className="space-y-6">
+      <div className="lily-panel space-y-6">
         {schools.map((s, i) => (
           <div key={i} className="flex flex-col sm:flex-row gap-2 sm:gap-6 border-l-2 border-borderSubtle pl-4 py-1">
             <div className="shrink-0 sm:w-40 text-sm font-medium text-textMuted mt-1">

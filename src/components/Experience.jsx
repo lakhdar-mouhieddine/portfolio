@@ -52,7 +52,7 @@ export default function Experience() {
       className="scroll-mt-24"
     >
       <SectionHeader title="Experience" icon={<Briefcase size={28} />} />
-      <div className="space-y-6">
+      <div className="lily-panel space-y-6">
         {exps.map((exp, i) => (
           <div key={i} className="flex flex-col sm:flex-row gap-2 sm:gap-6 border-l-2 border-borderSubtle pl-4 py-1">
             <div className="shrink-0 sm:w-40 text-sm font-medium text-textMuted mt-1">

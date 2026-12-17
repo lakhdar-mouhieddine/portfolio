@@ -50,6 +50,25 @@
   }
 }
 
+/* Lily theme: text that sits straight on the flowers gets a frosted panel,
+   so the petals and streaks behind it never make it hard to read. */
+.theme-lily .lily-panel {
+  background: rgb(var(--color-bgCard) / 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgb(var(--color-borderSubtle) / 0.6);
+  border-radius: 1rem;
+  padding: 1.25rem;
+}
+@media (min-width: 640px) {
+  .theme-lily .lily-panel {
+    padding: 2rem;
+  }
+}
+.theme-lily .section-title {
+  text-shadow: 0 2px 16px rgb(var(--color-bgLight)), 0 0 4px rgb(var(--color-bgLight));
+}
+
 body {
   @apply bg-bgLight text-textMain antialiased selection:bg-accentTeal/20 transition-colors duration-300;
 }

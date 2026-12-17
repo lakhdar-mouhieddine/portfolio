@@ -14,7 +14,7 @@ export default function About() {
     >
       <SectionHeader title="About" icon={<User size={28} />} />
       <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-        <div className="md:col-span-8 text-textMuted text-lg leading-relaxed space-y-6">
+        <div className="lily-panel md:col-span-8 text-textMuted text-lg leading-relaxed space-y-6">
           <p>
             I began at ESI Algiers — one of Algeria's most selective CS schools — 
             where intensive preparatory classes built my foundations in algorithms, 
