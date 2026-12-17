@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -22,5 +24,8 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    // `lily:` styles apply only in the Lily theme (html.theme-lily)
+    plugin(({ addVariant }) => addVariant('lily', '.theme-lily &')),
+  ],
 }

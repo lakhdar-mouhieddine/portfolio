@@ -4,6 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved theme before first paint (light, dark or lily).
+      (function () {
+        try {
+          var t = localStorage.getItem('theme')
+          if (t !== 'light' && t !== 'dark' && t !== 'lily') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          if (t !== 'light') document.documentElement.classList.add('dark')
+          if (t === 'lily') document.documentElement.classList.add('theme-lily')
+        } catch (e) {}
+      })()
+    </script>
     <title>Lakhdar Mouhieddine Bouguerra | NLP &amp; Software Engineer</title>
     <!-- Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
