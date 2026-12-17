@@ -1,4 +1,5 @@
 import ThemeToggle from './ThemeToggle'
+import { CV_URL } from '../links'
 
 export default function Navbar() {
   return (
@@ -16,6 +17,7 @@ export default function Navbar() {
             <a href="#skills" className="hover:text-accentNavy transition-colors">Skills</a>
             <a href="#projects" className="hover:text-accentNavy transition-colors">Projects</a>
             <a href="#contact" className="hover:text-accentNavy transition-colors">Contact</a>
+            <a href={CV_URL} target="_blank" rel="noreferrer" title="CV (PDF, in French)" className="text-accentNavy hover:text-accentTeal transition-colors">CV</a>
           </div>
           <ThemeToggle />
         </div>

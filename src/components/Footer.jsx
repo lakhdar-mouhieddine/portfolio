@@ -1,3 +1,5 @@
+import { CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../links'
+
 export default function Footer() {
   return (
     <footer className="border-t border-borderSubtle bg-bgCard mt-auto relative z-10">
@@ -8,9 +10,11 @@ export default function Footer() {
             The lilies are generated live on a &lt;canvas&gt;. No images.
           </span>
         </div>
-        <div className="flex gap-6">
-          <a href="https://github.com/lakhdar-mouhieddine" target="_blank" rel="noreferrer" className="hover:text-accentNavy transition-colors">GitHub</a>
-          <a href="mailto:mouhieddine.lakhdar@gmail.com" className="hover:text-accentNavy transition-colors">Email</a>
+        <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="hover:text-accentNavy transition-colors">GitHub</a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="hover:text-accentNavy transition-colors">LinkedIn</a>
+          <a href={CV_URL} target="_blank" rel="noreferrer" className="hover:text-accentNavy transition-colors">CV</a>
+          <a href={`mailto:${EMAIL}`} className="hover:text-accentNavy transition-colors">Email</a>
           <a href="https://lakhdar-mouhieddine.github.io/portfolio/" className="hover:text-accentNavy transition-colors">Portfolio</a>
         </div>
       </div>

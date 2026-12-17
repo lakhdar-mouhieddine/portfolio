@@ -1,4 +1,9 @@
 import { motion } from 'framer-motion'
+import { FileDown, Github, Linkedin } from 'lucide-react'
+import { CV_URL, GITHUB_URL, LINKEDIN_URL } from '../links'
+
+const secondary =
+  'inline-flex items-center gap-2 px-6 py-3 bg-bgCard/60 backdrop-blur-md border-2 border-borderSubtle text-textMain font-medium rounded-lg hover:border-accentTeal hover:text-accentNavy transition-colors'
 
 export default function Hero() {
   return (
@@ -28,12 +33,18 @@ export default function Hero() {
         ))}
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
         <a href="#projects" className="px-6 py-3 bg-gradient-to-r from-accentNavy to-accentTeal text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
           View Projects
         </a>
-        <a href="https://github.com/lakhdar-mouhieddine" target="_blank" rel="noreferrer" className="px-6 py-3 bg-bgCard/60 backdrop-blur-md border-2 border-borderSubtle text-textMain font-medium rounded-lg hover:border-accentTeal hover:text-accentNavy transition-colors">
-          GitHub
+        <a href={CV_URL} target="_blank" rel="noreferrer" title="CV (PDF, in French)" className={secondary}>
+          <FileDown size={18} /> Download CV
+        </a>
+        <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={secondary}>
+          <Github size={18} /> GitHub
+        </a>
+        <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className={secondary}>
+          <Linkedin size={18} /> LinkedIn
         </a>
       </div>
     </motion.section>

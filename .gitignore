@@ -1,3 +1,9 @@
 node_modules/
 dist/
 package-lock.json
+
+# LaTeX build files
+cv/*.aux
+cv/*.log
+cv/*.out
+cv/*.pdf
