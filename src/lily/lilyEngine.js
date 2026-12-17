@@ -307,6 +307,7 @@ function buildFlower(rng, { R, beta, psi, spin, quality, dpr }) {
     .map((o) => o.tp)
 
   const unit = R / 200 // stroke sizes are tuned for R = 200
+  const outlines = []
   const bodyCount = Math.round(1500 * quality)
   const spotCount = Math.round(230 * quality)
   const hairCount = Math.round(380 * quality)
@@ -316,6 +317,7 @@ function buildFlower(rng, { R, beta, psi, spin, quality, dpr }) {
     const edge = []
     for (let i = 0; i <= 40; i++) edge.push(proj(tp, i / 40, 1))
     for (let i = 40; i >= 0; i--) edge.push(proj(tp, i / 40, -1))
+    outlines.push(edge.map((p) => [c + p[0], c + p[1]]))
     const midN = frame(tp, 0.5, 0)
     const facing = midN[2] >= 0
     const baseCol = scale3(facing ? [168, 18, 82] : [206, 136, 176], shadeOf(midN))
@@ -506,7 +508,7 @@ function buildFlower(rng, { R, beta, psi, spin, quality, dpr }) {
 
   // the stem attaches behind the cup
   const back = P([0, 0, -0.36 * R])
-  return { sprite, size: S, anchor: [back[0], back[1]] }
+  return { sprite, size: S, anchor: [back[0], back[1]], outlines }
 }
 
 // --------------------------------------------------------------- buds, leaves
@@ -523,6 +525,7 @@ function buildBud(rng, { R, open, quality, dpr }) {
   const c = S / 2
   const unit = R / 140
   const spread = 0.05 + open * 0.34
+  const outlines = []
   const segs = [
     { off: -spread, w: 0.15, len: 0.95 },
     { off: spread, w: 0.15, len: 0.97 },
@@ -541,6 +544,7 @@ function buildBud(rng, { R, open, quality, dpr }) {
     const edge = []
     for (let i = 0; i <= 30; i++) edge.push(at(i / 30, 1))
     for (let i = 30; i >= 0; i--) edge.push(at(i / 30, -1))
+    outlines.push(edge)
     sprite.fn((ctx, k) => {
       ctx.beginPath()
       edge.forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])))
@@ -577,7 +581,7 @@ function buildBud(rng, { R, open, quality, dpr }) {
     }
     sprite.batch(hairs)
   }
-  return { sprite, size: S, anchor: [0, 0] }
+  return { sprite, size: S, anchor: [0, 0], outlines }
 }
 
 function buildLeaf(rng, { len, width, quality, dpr }) {
@@ -618,6 +622,139 @@ function buildLeaf(rng, { len, width, quality, dpr }) {
   }
   sprite.batch(body)
   return { sprite, ox, oy }
+}
+
+// ------------------------------------------------------------ streak trails
+
+// Grey brush streaks that smear sideways out of a flower's silhouette, as if
+// the bloom had been dragged across the canvas. Built from the flower outline:
+// for each row we find where the petals end and pull horizontal lines out of
+// that edge, mostly towards the middle of the screen. The sprite is drawn
+// behind the flower and never rotated, so the streaks always stay horizontal.
+function buildTrail(rng, { outlines, size, rot, R, toward, quality }) {
+  const ext = Math.ceil(R * 1.2)
+  const TW = size + ext * 2
+  const TH = size
+  const c = size / 2
+
+  // rasterise the silhouette (at its resting rotation) into a small mask
+  const ms = 0.25
+  const mw = Math.ceil(size * ms)
+  const mask = document.createElement('canvas')
+  mask.width = mw
+  mask.height = mw
+  const mc = mask.getContext('2d', { willReadFrequently: true })
+  mc.scale(ms, ms)
+  mc.translate(c, c)
+  mc.rotate(rot)
+  mc.translate(-c, -c)
+  mc.fillStyle = '#000'
+  for (const poly of outlines) {
+    mc.beginPath()
+    poly.forEach((p, i) => (i ? mc.lineTo(p[0], p[1]) : mc.moveTo(p[0], p[1])))
+    mc.closePath()
+    mc.fill()
+  }
+  const px = mc.getImageData(0, 0, mw, mw).data
+  mask.width = 0
+  const rows = []
+  for (let y = 0; y < mw; y++) {
+    let xl = -1
+    let xr = -1
+    for (let x = 0; x < mw; x++) {
+      if (px[(y * mw + x) * 4 + 3] > 110) {
+        if (xl < 0) xl = x
+        xr = x
+      }
+    }
+    if (xl >= 0) rows.push({ y: y / ms, l: xl / ms, r: (xr + 1) / ms })
+  }
+
+  const sprite = new Sprite(TW, TH, 1)
+  if (!rows.length) return { sprite, w: TW, h: TH }
+  const unit = R / 200
+  const rowAt = (y) => {
+    // nearest silhouette row to y (rows are 1 / ms px apart)
+    let best = null
+    let bd = Infinity
+    for (const r of rows) {
+      const d = Math.abs(r.y - y)
+      if (d < bd) {
+        bd = d
+        best = r
+      }
+    }
+    return bd <= 3 / ms ? best : null
+  }
+  const lines = []
+  const addLine = (x0, x1, y, col, a, w, soft) => {
+    // uneven alpha along the line, like a dry brush dragged sideways
+    const stops = [0.06 + rng() * 0.08, 0.25 + rng() * 0.2, 0.5 + rng() * 0.2, 0.75 + rng() * 0.15]
+    lines.push({
+      x0,
+      x1,
+      y,
+      dy: (rng() - 0.5) * Math.abs(x1 - x0) * 0.02,
+      col: col.map(Math.round).join(','),
+      stops: stops.map((t, i) => [t, i === 0 ? a : a * (rng() < 0.25 ? 0.08 : 0.35 + rng() * 0.65)]),
+      w,
+      soft,
+    })
+  }
+
+  // streaks come in bands: a few parallel lines of similar tone and length,
+  // separated by darker gaps
+  const bands = Math.round(150 * quality)
+  for (let b = 0; b < bands; b++) {
+    const row = rows[Math.floor(rng() * rows.length)]
+    const yc = row.y + rng() / ms
+    const dir = rng() < 0.72 ? toward : -toward
+    const bandH = (3 + rng() * 12) * unit
+    const bandLen = R * (0.1 + Math.pow(rng(), 1.5) * 1.0)
+    const bright = 105 + Math.pow(rng(), 0.6) * 140
+    const n = 3 + Math.floor(rng() * 9)
+    for (let j = 0; j < n; j++) {
+      const y = yc + (rng() - 0.5) * bandH
+      const r = rowAt(y)
+      if (!r) continue
+      const edgeX = ext + (dir > 0 ? r.r : r.l)
+      const inset = R * (0.02 + rng() * 0.16)
+      const len = bandLen * (0.5 + rng() * 0.7)
+      const x0 = clamp(edgeX - dir * inset, 0, TW)
+      const x1 = clamp(x0 + dir * (len + inset), 0, TW)
+      const v = clamp(bright * (0.75 + rng() * 0.45), 60, 250)
+      addLine(x0, x1, y, [v * 0.97, v * 0.95, Math.min(255, v * 1.05 + 8)], 0.3 + rng() * 0.6, (0.6 + Math.pow(rng(), 2) * 1.9) * unit, false)
+    }
+  }
+  // a little soft haze under the bristles
+  for (let i = 0; i < 40 * quality; i++) {
+    const row = rows[Math.floor(rng() * rows.length)]
+    const dir = rng() < 0.72 ? toward : -toward
+    const x0 = clamp(ext + (dir > 0 ? row.r : row.l) - dir * R * 0.1, 0, TW)
+    const x1 = clamp(x0 + dir * R * (0.2 + rng() * 0.6), 0, TW)
+    addLine(x0, x1, row.y, [190, 184, 205], 0.05 + rng() * 0.06, (5 + rng() * 7) * unit, true)
+  }
+  // soft wide strokes first, then the crisp ones
+  lines.sort((a, b) => b.soft - a.soft)
+  for (let i = 0; i < lines.length; i += 60) {
+    const chunk = lines.slice(i, i + 60)
+    sprite.fn((ctx) => {
+      ctx.lineCap = 'round'
+      for (const l of chunk) {
+        const g = ctx.createLinearGradient(l.x0, 0, l.x1, 0)
+        g.addColorStop(0, `rgba(${l.col},0)`)
+        for (const [t, a] of l.stops) g.addColorStop(t, `rgba(${l.col},${a.toFixed(3)})`)
+        g.addColorStop(1, `rgba(${l.col},0)`)
+        ctx.strokeStyle = g
+        ctx.lineWidth = Math.max(0.5, l.w)
+        ctx.beginPath()
+        ctx.moveTo(l.x0, l.y)
+        ctx.lineTo(l.x1, l.y + l.dy)
+        ctx.stroke()
+      }
+    }, 60)
+  }
+  return { sprite, w: TW, h: TH }
 }
 
 // ------------------------------------------------------------------- layout
@@ -684,7 +821,6 @@ export function createLilyScene(canvas, { seed = 7, reducedMotion = false } = {}
   let leaves = []
   let jobs = []
   let pollen = []
-  let streaks = null
   let glow = null
   let t0 = performance.now()
   let last = t0
@@ -703,7 +839,7 @@ export function createLilyScene(canvas, { seed = 7, reducedMotion = false } = {}
   function releaseAll() {
     for (const h of heads) h.sprite.release()
     for (const l of leaves) l.sprite.release()
-    if (streaks) streaks.canvas.width = 0
+    for (const h of heads) h.trail.sprite.release()
     heads = []
     leaves = []
     jobs = []
@@ -748,6 +884,12 @@ export function createLilyScene(canvas, { seed = 7, reducedMotion = false } = {}
         const start = hs.kind === 'bud' ? 0.35 + hi * 0.15 : 0.55 + hi * 0.18
         const dur = hs.kind === 'bud' ? 1.4 : 2.6 + rng() * 0.5
         jobs.push({ sprite: head.sprite, start, dur, head })
+
+        // grey streaks smeared out of the flower, mostly towards the screen centre
+        const toward = hs.x < W / 2 ? 1 : -1
+        const trail = buildTrail(rng, { outlines: built.outlines, size: built.size, rot: head.rot0, R: hs.R, toward, quality })
+        head.trail = { ...trail, toward, pos: [hs.x, hs.y], ph: rng() * TAU, freq: 0.25 + rng() * 0.2 }
+        jobs.push({ sprite: trail.sprite, start: start + dur * 0.4, dur: 2 })
         plant.heads.push(head)
         heads.push(head)
 
@@ -774,7 +916,7 @@ export function createLilyScene(canvas, { seed = 7, reducedMotion = false } = {}
       })
     })
 
-    buildStreaks(rng)
+    if (!glow) glow = makeGlow()
     pollen = Array.from({ length: mobile ? 16 : 34 }, () => ({
       x: rng() * W,
       y: rng() * H,
@@ -787,36 +929,6 @@ export function createLilyScene(canvas, { seed = 7, reducedMotion = false } = {}
       dy: 0,
     }))
     t0 = performance.now()
-  }
-
-  // faint horizontal light streaks drifting behind the bouquet
-  function buildStreaks(rng) {
-    const sw = Math.ceil(W * 1.2)
-    const sh = Math.ceil(H)
-    const c = document.createElement('canvas')
-    const s = Math.min(dpr, 1.5)
-    c.width = Math.ceil(sw * s)
-    c.height = Math.ceil(sh * s)
-    const g = c.getContext('2d')
-    g.scale(s, s)
-    for (let i = 0; i < 90; i++) {
-      const y = sh * (0.15 + 0.7 * (rng() * 0.5 + rng() * 0.5))
-      const x = rng() * sw
-      const len = sw * (0.08 + Math.pow(rng(), 1.5) * 0.4)
-      const a = 0.03 + Math.pow(rng(), 2) * 0.12
-      const grad = g.createLinearGradient(x, 0, x + len, 0)
-      grad.addColorStop(0, 'rgba(225, 220, 240, 0)')
-      grad.addColorStop(0.5, `rgba(225, 220, 240, ${a})`)
-      grad.addColorStop(1, 'rgba(225, 220, 240, 0)')
-      g.strokeStyle = grad
-      g.lineWidth = 0.5 + rng() * 1.8
-      g.beginPath()
-      g.moveTo(x, y)
-      g.lineTo(x + len, y + (rng() - 0.5) * 2)
-      g.stroke()
-    }
-    streaks = { canvas: c, w: sw, h: sh }
-    glow = makeGlow()
   }
 
   function makeGlow() {
@@ -1022,12 +1134,26 @@ export function createLilyScene(canvas, { seed = 7, reducedMotion = false } = {}
     ctx.restore()
   }
 
-  function drawStreaks(time) {
-    if (!streaks) return
-    const drift = reducedMotion ? 0 : Math.sin(time * 0.07) * W * 0.06
+  function drawTrail(h, time, dt) {
+    const tr = h.trail
+    if (!tr || tr.sprite.done === 0) return
+    // the smear lags a little behind the flower, like a motion trail
+    const follow = instant || reducedMotion ? 1 : Math.min(1, dt * 0.9)
+    tr.pos[0] += (h.pos[0] - tr.pos[0]) * follow
+    tr.pos[1] += (h.pos[1] - tr.pos[1]) * follow
+    let flow = 0
+    let stretch = 1
+    let alpha = 0.92
+    if (!reducedMotion) {
+      flow = Math.sin(time * tr.freq + tr.ph) * h.R * 0.06 * tr.toward
+      stretch = 1 + 0.08 * Math.sin(time * tr.freq * 1.37 + tr.ph * 2)
+      alpha = 0.8 + 0.2 * Math.sin(time * 0.45 + tr.ph)
+    }
     ctx.save()
-    ctx.globalAlpha = (instant ? 1 : clamp((time - 0.8) / 2, 0, 1)) * (0.8 + 0.2 * Math.sin(time * 0.3))
-    ctx.drawImage(streaks.canvas, -W * 0.1 + drift, 0, streaks.w, streaks.h * (H / layoutH))
+    ctx.globalAlpha = alpha
+    ctx.translate(tr.pos[0] + flow, tr.pos[1])
+    ctx.scale(h.scale * stretch, h.scale)
+    ctx.drawImage(tr.sprite.canvas, -tr.w / 2, -tr.h / 2, tr.w, tr.h)
     ctx.restore()
   }
 
@@ -1040,9 +1166,9 @@ export function createLilyScene(canvas, { seed = 7, reducedMotion = false } = {}
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     ctx.clearRect(0, 0, W, H)
-    drawStreaks(time)
     for (const h of heads) updateHead(h, time, dt, sy)
     for (const plant of plants) drawStemAndLeaves(plant, time, sy)
+    for (const h of heads) drawTrail(h, time, dt)
     for (const plant of plants) for (const h of plant.heads) drawHead(h)
     drawPollen(time, dt)
   }
