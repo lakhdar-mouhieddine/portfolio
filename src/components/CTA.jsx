@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Send, FileDown, Github, Linkedin } from 'lucide-react'
-import { CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../links'
+import { CV_FR_URL, CV_URL, EMAIL, GITHUB_URL, LINKEDIN_URL } from '../links'
 
 const ghost =
   'inline-flex items-center justify-center gap-2 px-6 py-3 bg-transparent border-2 border-white/20 text-white font-medium rounded-lg hover:bg-white/10 transition-colors'
@@ -32,9 +32,14 @@ export default function CTA() {
         <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className={ghost}>
           <Linkedin size={18} /> LinkedIn
         </a>
-        <a href={CV_URL} target="_blank" rel="noreferrer" title="CV (PDF, in French)" className={ghost}>
-          <FileDown size={18} /> Download CV
-        </a>
+        <span className="flex">
+          <a href={CV_URL} target="_blank" rel="noreferrer" title="CV in English (PDF)" className={`${ghost} flex-1 rounded-r-none`}>
+            <FileDown size={18} /> Download CV
+          </a>
+          <a href={CV_FR_URL} target="_blank" rel="noreferrer" title="CV en français (PDF)" aria-label="CV en français (PDF)" lang="fr" className={`${ghost} px-4 rounded-l-none border-l-0`}>
+            FR
+          </a>
+        </span>
         <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={ghost}>
           <Github size={18} /> View GitHub
         </a>

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { FileDown, Github, Linkedin } from 'lucide-react'
-import { CV_URL, GITHUB_URL, LINKEDIN_URL } from '../links'
+import { CV_FR_URL, CV_URL, GITHUB_URL, LINKEDIN_URL } from '../links'
 
 const secondary =
   'inline-flex items-center gap-2 px-6 py-3 bg-bgCard/60 backdrop-blur-md border-2 border-borderSubtle text-textMain font-medium rounded-lg hover:border-accentTeal hover:text-accentNavy transition-colors'
@@ -21,8 +21,12 @@ export default function Hero() {
         Lakhdar Mouhieddine <br className="hidden sm:block" /> Bouguerra
       </h1>
       
-      <p className="text-lg sm:text-xl text-textMuted max-w-2xl mb-8 leading-relaxed">
+      <p className="text-lg sm:text-xl text-textMuted max-w-2xl mb-5 leading-relaxed">
         M1 ATAL student (Apprentissage et Traitement Automatique de la Langue) at Nantes Université · UGA &amp; ESI Algiers Alumni · Bridging NLP, Machine Learning and solid systems engineering.
+      </p>
+
+      <p className="max-w-2xl mb-8 px-4 py-2 rounded-xl border border-accentTeal/30 bg-accentTeal/5 text-textMain text-base sm:text-lg leading-relaxed">
+        <span className="font-semibold text-accentNavy">My goal:</span> NLP tools for low-resource Arabic dialects, especially Darija, in medical settings.
       </p>
 
       <div className="flex flex-wrap justify-center gap-2 mb-10">
@@ -34,12 +38,17 @@ export default function Hero() {
       </div>
 
       <div className="flex flex-wrap justify-center gap-3 sm:gap-4">
-        <a href="#projects" className="px-6 py-3 bg-gradient-to-r from-accentNavy to-accentTeal text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
+        <a href="#projects" className="inline-flex items-center px-6 py-3 border-2 border-transparent bg-gradient-to-r from-accentNavy to-accentTeal text-white font-medium rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
           View Projects
         </a>
-        <a href={CV_URL} target="_blank" rel="noreferrer" title="CV (PDF, in French)" className={secondary}>
-          <FileDown size={18} /> Download CV
-        </a>
+        <span className="inline-flex rounded-lg">
+          <a href={CV_URL} target="_blank" rel="noreferrer" title="CV in English (PDF)" className={`${secondary} rounded-r-none`}>
+            <FileDown size={18} /> Download CV
+          </a>
+          <a href={CV_FR_URL} target="_blank" rel="noreferrer" title="CV en français (PDF)" aria-label="CV en français (PDF)" lang="fr" className={`${secondary} px-4 rounded-l-none border-l-0`}>
+            FR
+          </a>
+        </span>
         <a href={GITHUB_URL} target="_blank" rel="noreferrer" className={secondary}>
           <Github size={18} /> GitHub
         </a>

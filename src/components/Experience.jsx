@@ -13,7 +13,7 @@ const exps = [
     role: "Data Science Collaboration",
     company: "Survision Data",
     date: "Feb 2026–Present",
-    desc: "Analyzing and visualizing datasets with Python for business intelligence. Stage formalized June–August 2026."
+    desc: "Preparing, analyzing and visualizing datasets with Python for business intelligence. Ongoing collaboration, including a formal internship from June to August 2026."
   },
   {
     role: "Lead External Relations",

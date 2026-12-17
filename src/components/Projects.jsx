@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   TerminalSquare, Network, Cpu, Terminal, Bot, Database, Globe, Activity,
-  Gamepad2, FileText, Shuffle, Cloud, Smartphone, Star, X, Maximize2
+  Gamepad2, FileText, Shuffle, Cloud, Smartphone, Star, X, Maximize2, Lock
 } from 'lucide-react'
 import SectionHeader from './SectionHeader'
+import { EMAIL } from '../links'
 
 const shot = (file) => `${import.meta.env.BASE_URL}screenshots/${file}`
 
@@ -19,7 +20,8 @@ const featured = {
     "Trips France → Algeria with automatic ticket & expense cost-sharing per phone",
     "Multi-role accounts (Admin, Partner, Buyer, Middleman), shop debts, PDF receipts & Excel export"
   ],
-  link: "https://github.com/lakhdar-mouhieddine/gestion-telephones",
+  // The repository is private (the app runs a real business): visitors can ask for access.
+  privateRepo: true,
   images: ["wasla-dashboard.png", "wasla-stock.png", "wasla-trips.png"]
 }
 
@@ -51,7 +53,7 @@ const projects = [
   {
     icon: <Gamepad2 size={22} />,
     name: "Lacuna Board Game",
-    desc: "Polished desktop and online multiplayer board game featuring a custom Swing animation engine, WebSocket networking, and Minimax AI with Alpha-Beta pruning.",
+    desc: "Desktop and online multiplayer board game (Swing animations, WebSocket networking, Minimax AI with Alpha-Beta pruning), built in a team of 6 at UGA. My part: the network module (WebSocket/HTTP, JSON, online lobbies) and the Swing interface, in an MVC architecture.",
     tech: "Java · Swing · WebSockets · AI (Minimax)",
     link: "https://github.com/lakhdar-mouhieddine/Lacuna",
     image: "lacuna.png"
@@ -200,7 +202,19 @@ function FeaturedProject({ p, onOpen }) {
               ))}
             </ul>
           )}
-          {p.link && (
+          {p.privateRepo ? (
+            <div className="flex flex-col gap-3">
+              <span className="inline-flex items-center gap-1.5 text-sm text-textMuted">
+                <Lock size={14} className="text-accentTeal" /> Private repository · code available on request
+              </span>
+              <a
+                href={`mailto:${EMAIL}?subject=${encodeURIComponent(`${p.name}: code access request`)}`}
+                className="inline-flex w-fit items-center px-5 py-2.5 bg-gradient-to-r from-accentNavy to-accentTeal text-white text-sm font-medium rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all"
+              >
+                Request code access
+              </a>
+            </div>
+          ) : p.link && (
             <a href={p.link} target="_blank" rel="noreferrer" className="inline-flex w-fit items-center px-5 py-2.5 bg-gradient-to-r from-accentNavy to-accentTeal text-white text-sm font-medium rounded-lg shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all">
               View Source <span className="ml-1 text-lg leading-none">↗</span>
             </a>

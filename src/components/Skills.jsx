@@ -6,7 +6,7 @@ const skills = [
   {
     badge: "Core Focus",
     title: "NLP & Machine Learning",
-    desc: "M1 ATAL @ Nantes Université. Text summarization (TF-IDF, cosine similarity, genetic algorithms), language processing pipelines, Python & Julia."
+    desc: "M1 ATAL @ Nantes Université. Goal: NLP for low-resource Arabic dialects (Darija) in medical settings. Text summarization (TF-IDF, cosine similarity, genetic algorithms), Python & Julia."
   },
   {
     badge: "Web",
