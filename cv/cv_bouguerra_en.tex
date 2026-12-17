@@ -1,0 +1,166 @@
+\documentclass[10pt,a4paper]{article}
+
+%---------------- PACKAGES ----------------
+\usepackage[left=0.52in,top=0.4in,right=0.52in,bottom=0.4in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\usepackage{xcolor}
+\usepackage[explicit]{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={CV -- Lakhdar Mouhieddine Bouguerra (English)},pdfauthor={Lakhdar Mouhieddine Bouguerra}}
+\usepackage{parskip}
+\usepackage{multicol}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+%---------------- COULEURS & STYLES ----------------
+\definecolor{titlecolor}{HTML}{2F4858}
+\definecolor{accentcolor}{HTML}{5B7C7D}
+\definecolor{textcolor}{HTML}{222222}
+
+\color{textcolor}
+\linespread{0.95}
+\setlength{\parskip}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\multicolsep}{0.2em}
+
+\titleformat{\section}{\normalsize\bfseries\color{titlecolor}}{}{0em}{\MakeUppercase{#1}}[\vspace{-0.3em}\color{accentcolor}\rule{\linewidth}{0.4pt}]
+\titlespacing*{\section}{0pt}{0.6em}{0.25em}
+
+\setlist[itemize]{label=\textbullet,leftmargin=1em,itemsep=0.01em,topsep=0em,parsep=0pt,partopsep=0pt}
+
+\newcommand{\entry}[3]{%
+    \textbf{#1}\hfill{\color{accentcolor}\textit{#3}}\\
+    {\textit{#2}}\par
+}
+\newcommand{\groupgap}{\vspace{0.25em}}
+\newcommand{\comptitle}[1]{\textbf{#1}\\[-0.3em]{\color{accentcolor}\rule{0.55\linewidth}{0.3pt}}\\}
+\newcommand{\ghlink}[1]{\normalfont\footnotesize\textcolor{accentcolor}{\href{https://github.com/lakhdar-mouhieddine/#1}{[GitHub]}}}
+\newcommand{\privaterepo}[1]{\normalfont\footnotesize\textcolor{accentcolor}{[#1]}}
+
+% Round photo (cv_photo.png). Without the file, the header uses the full width.
+\newcommand{\roundphoto}[1]{%
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.4cm);
+    \node at (0,0) {\includegraphics[height=2.8cm]{#1}};
+  \end{tikzpicture}%
+}
+\IfFileExists{cv_photo.png}{\def\headerwidth{0.78\textwidth}}{\def\headerwidth{\textwidth}}
+
+\pagestyle{empty}
+
+\begin{document}
+\small
+
+%---------------- HEADER ----------------
+\begin{minipage}[c]{\headerwidth}
+  \centering
+  {\Large\bfseries\textcolor{titlecolor}{Lakhdar Mouhieddine BOUGUERRA}}\\[0.25em]
+  {\textbf{Master's Student in Computer Science (ATAL) -- NLP \& Machine Learning}}\\[0.25em]
+  Nantes, France \quad | \quad \href{mailto:mouhieddine.lakhdar@gmail.com}{mouhieddine.lakhdar@gmail.com}\\[0.1em]
+  \href{https://www.linkedin.com/in/lakhdar-mouhieddine-bouguerra-71b181262}{\textcolor{accentcolor}{LinkedIn}} \quad | \quad
+  \href{https://github.com/lakhdar-mouhieddine}{\textcolor{accentcolor}{github.com/lakhdar-mouhieddine}} \quad | \quad
+  \href{https://lakhdar-mouhieddine.github.io/portfolio/}{\textcolor{accentcolor}{Portfolio}}
+\end{minipage}
+\IfFileExists{cv_photo.png}{%
+\hfill
+\begin{minipage}[c]{0.18\textwidth}
+  \raggedleft
+  \roundphoto{cv_photo.png}
+\end{minipage}}{}
+
+\vspace{0.3em}
+{\color{accentcolor}\rule{\linewidth}{0.6pt}}
+
+%---------------- PROFILE ----------------
+\section*{Profile}
+First-year \textbf{Master's student in ATAL} (NLP and Machine Learning) at Nantes Université, with a solid background in algorithms and systems programming. Goal: build NLP tools for \textbf{low-resource Arabic dialects}, especially Darija, in medical settings. Open to internships in NLP, Machine Learning and software development.
+
+%---------------- SKILLS ----------------
+\section*{Skills}
+\begin{multicols}{2}
+\comptitle{NLP \& Optimization}
+TF-IDF, cosine similarity, extractive summarization,\\
+genetic algorithms, GRASP (Julia)
+
+\columnbreak
+
+\comptitle{Data \& Python}
+Python (pandas, numpy, matplotlib),\\
+SQL, PostgreSQL, MySQL, SQLite
+\end{multicols}
+\vspace{0.4em}
+\begin{multicols}{2}
+\comptitle{Development \& Tools}
+Java, TypeScript, React, FastAPI,\\
+Docker, Git
+
+\columnbreak
+
+\comptitle{Systems}
+C, Linux, POSIX, TCP sockets,\\
+processes and signals
+\end{multicols}
+
+%---------------- EDUCATION ----------------
+\section*{Education}
+\entry{Nantes Université}{Master's in Computer Science, ATAL track -- NLP \& Machine Learning}{2026 -- present}
+\groupgap
+\entry{Université Grenoble Alpes}{Bachelor's degree in Computer Science (Licence)}{2024 -- 2026}
+\groupgap
+\entry{ESI Algiers, Algeria}{Preparatory classes in computer science -- 1\textsuperscript{st} year: \textbf{14.45/20}, ranked \textbf{41/302}}{2022 -- 2024}
+\groupgap
+\entry{High School, Bordj Bou Arréridj, Algeria}{Baccalaureate in Mathematics -- \textbf{17.95/20}, ranked 1\textsuperscript{st} in the province (wilaya)}{2022}
+
+%---------------- EXPERIENCE ----------------
+\section*{Experience}
+\entry{LS2N, ComBi team -- Nantes}{Research initiation project}{Dec. 2026 -- present}
+\begin{itemize}
+  \item Project start: using an \textbf{LLM} to analyze thousands of articles on species interactions, towards a \textit{data paper}.
+\end{itemize}
+\groupgap
+\entry{Survision Data -- remote}{Data Science collaboration -- Python}{Feb. 2026 -- present}
+\begin{itemize}
+  \item Preparing, analyzing and visualizing datasets in Python for business intelligence; internship from June to August 2026.
+\end{itemize}
+\groupgap
+\entry{Condor Electronics, Algeria}{Software development internship -- Java}{Aug. -- Sept. 2023}
+\begin{itemize}
+  \item Developed Java programs in a professional environment, applying OOP principles.
+\end{itemize}
+
+%---------------- PROJECTS ----------------
+\section*{Projects}
+\entry{Automatic Summarization with a Genetic Algorithm \ghlink{text-summarization-ga-julia}}{Julia, NLP -- Nantes Université}{2026}
+\begin{itemize}
+  \item Extractive summarization: sentences scored with \textbf{TF-IDF} and cosine similarity, selected by a genetic algorithm.
+\end{itemize}
+\groupgap
+\entry{Set Packing Problem \ghlink{spp-grasp-julia}}{Julia, metaheuristics -- Nantes Université}{2026}
+\begin{itemize}
+  \item Greedy construction, k-p exchange local search, \textbf{GRASP} and Reactive GRASP, evaluated on standard instances.
+\end{itemize}
+\groupgap
+\entry{Wasla -- Stock and Sales Management \privaterepo{private repository, code on request}}{React, TypeScript, Fastify, PostgreSQL, Docker -- Personal project}{2026}
+\begin{itemize}
+  \item \textbf{Full-stack} application for a resale business: stock, multi-currency sales, profits, role-based accounts.
+\end{itemize}
+\groupgap
+\entry{Lacuna -- Online Multiplayer Game \ghlink{Lacuna}}{Java, WebSocket -- Team of 6, UGA}{2026}
+\begin{itemize}
+  \item My contribution: the \textbf{network module} (WebSocket/HTTP, JSON, online lobbies) and the Swing interface, MVC architecture.
+\end{itemize}
+
+%---------------- INVOLVEMENT ----------------
+\section*{Involvement}
+\textbf{GDG Algiers} -- Lead External Relations (2023--2024): GDG Hack, Google I/O Extended, partnerships.\\
+\textbf{School of AI Algiers} -- Marketing Lead (2023--2024): co-organized the HAICK hackathon and the AI Camp.
+
+%---------------- LANGUAGES & CERTIFICATION ----------------
+\section*{Languages \& Certification}
+\textbf{Arabic}: native \quad \textbf{French}: fluent (C1) \quad \textbf{English}: B2--C1\\
+\textbf{Certification}: IBM Full Stack Software Developer Professional Certificate -- Coursera, Dec. 2023
+
+\end{document}
