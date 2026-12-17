@@ -4,6 +4,12 @@ import SectionHeader from './SectionHeader'
 
 const exps = [
   {
+    role: "Research Initiation Project",
+    company: "LS2N, ComBi team (Nantes)",
+    date: "Dec 2026–Present",
+    desc: "Getting started on using an LLM to analyze thousands of scientific articles on species interactions, towards a data paper."
+  },
+  {
     role: "Data Science Collaboration",
     company: "Survision Data",
     date: "Feb 2026–Present",
